@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* 
+  Project 2026 - CSS Architecture
+  Imports structured stylesheets for Fonts, Theme (Colors), and Typography.
+  
+  Organization:
+  - fonts.css: @font-face declarations for local fonts.
+  - theme.css: Color variables (:root, .dark) and transitions.
+  - typography.css: Responsive text sizing variables and element rules.
+*/
+
+@import "./styles/fonts.css";
+@import "./styles/theme.css";
+@import "./styles/typography.css";
+
+/* 
+  Restore Font Family Mappings 
+  (Previously in typography.css, now moved here to preserve new typography rules)
+*/
+@theme {
+  --font-display: 'Neco', sans-serif;
+  --font-body: 'Supreme', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Supreme', sans-serif;
+}
+
+/* Apply Font Families Globally */
+html, body {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1-text, .h2-text, .h3-text, .h4-text, .h5-text, .h6-text {
+  font-family: var(--font-display);
+}
+
+/* Utility classes for specific font usage */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Form Elements Font Inheritance */
+input, textarea, select, button {
+  font-family: inherit;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-base-500) transparent;
+  scrollbar-base-color: transparent;
+}
