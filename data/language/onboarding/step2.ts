@@ -1,0 +1,42 @@
+export const step2Content = {
+    en: {
+        step2_title: "What is your current experience level?",
+        step2_subtitle: "Be honest. We'll adapt to you.",
+        exp_none: "I've never written a line of code.",
+        exp_basics: "I know basics but struggle to build projects.",
+        exp_build: "I can build projects but want mastery.",
+        exp_scale: "I want to build scalable systems and improve performance.",
+    },
+    es: {
+        step2_title: "¿Cuál es tu nivel actual de experiencia?",
+        step2_subtitle: "Sé honesto. Nos adaptaremos a ti.",
+        exp_none: "Nunca he escrito una línea de código.",
+        exp_basics: "Conozco lo básico pero me cuesta crear proyectos.",
+        exp_build: "Puedo crear proyectos pero quiero dominarlo.",
+        exp_scale: "Quiero optimizar y escalar.",
+    },
+    fr: {
+        step2_title: "Quel est votre niveau d'expérience actuel ?",
+        step2_subtitle: "Soyez honnête. Nous nous adapterons à vous.",
+        exp_none: "Je n'ai jamais écrit une ligne de code.",
+        exp_basics: "Je connais les bases mais j'ai du mal à créer des projets.",
+        exp_build: "Je peux créer des projets mais je veux aller plus loin.",
+        exp_scale: "Je veux optimiser et passer à l'échelle.",
+    },
+    hi: {
+        step2_title: "आपको अभी कोडिंग कितनी आती है?",
+        step2_subtitle: "सच बताइए — हम आपके अनुसार सिखाएंगे।",
+        exp_none: "मैंने कभी कोड नहीं लिखा।",
+        exp_basics: "थोड़ा-बहुत आता है, पर खुद से प्रोजेक्ट नहीं बना पाता।",
+        exp_build: "प्रोजेक्ट बना लेता हूँ, पर और बेहतर होना चाहता हूँ।",
+        exp_scale: "मैं स्केलेबल सिस्टम बनाना और उनकी परफॉर्मेंस बेहतर करना चाहता हूँ।",
+    },
+    gu: {
+        step2_title: "તમને હાલ કોડિંગ કેટલી આવડે છે?",
+        step2_subtitle: "સાચું કહો — અમે એ પ્રમાણે શીખવીશું.",
+        exp_none: "મેં ક્યારેય કોડ લખ્યો નથી.",
+        exp_basics: "થોડું-ઘણું ખ્યાલ છે, પણ પ્રોજેક્ટ બનાવવો અઘરો લાગે છે.",
+        exp_build: "પ્રોજેક્ટ બનાવી શકું છું, પણ વધુ સારું કરવું છે.",
+        exp_scale: "હું મોટા સ્તરે ચાલે એવા સિસ્ટમ અને તેની પરફોર્મન્સ સુધારવી માંગું છું।",
+    },
+};

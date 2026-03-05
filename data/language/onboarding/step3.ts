@@ -1,0 +1,42 @@
+export const step3Content = {
+    en: {
+        step3_title: "How much time can you dedicate weekly?",
+        step3_subtitle: "Consistency matters more than intensity.",
+        time_2: "2-3 hrs",
+        time_5: "5 hrs",
+        time_10: "10 hrs",
+        time_20: "20+ hrs",
+    },
+    es: {
+        step3_title: "¿Cuánto tiempo puedes dedicar cada semana?",
+        step3_subtitle: "La constancia importa más que la intensidad.",
+        time_2: "2-3 horas",
+        time_5: "5 horas",
+        time_10: "10 horas",
+        time_20: "Más de 20 horas",
+    },
+    fr: {
+        step3_title: "Combien de temps pouvez-vous consacrer chaque semaine ?",
+        step3_subtitle: "La régularité est plus importante que l'intensité.",
+        time_2: "2-3 heures",
+        time_5: "5 heures",
+        time_10: "10 heures",
+        time_20: "Plus de 20 heures",
+    },
+    hi: {
+        step3_title: "हर हफ्ते कितना टाइम दे सकते हैं?",
+        step3_subtitle: "लगातार करना, तेज़ करने से ज़्यादा ज़रूरी है।",
+        time_2: "2-3 घंटे",
+        time_5: "5 घंटे",
+        time_10: "10 घंटे",
+        time_20: "20+ घंटे",
+    },
+    gu: {
+        step3_title: "દર અઠવાડિયે કેટલો ટાઈમ આપી શકો?",
+        step3_subtitle: "નિયમિત કરવું, ઝડપથી કરવાથી વધુ મહત્વનું છે.",
+        time_2: "2-3 કલાક",
+        time_5: "5 કલાક",
+        time_10: "10 કલાક",
+        time_20: "20+ કલાક",
+    },
+};

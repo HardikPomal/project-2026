@@ -1,0 +1,42 @@
+export const step4Content = {
+    en: {
+        step4_title: "How do you learn best?",
+        step4_subtitle: "Everyone's brain works differently.",
+        style_video: "Watching Videos",
+        style_handsOn: "Hands-on Practice",
+        style_reading: "Reading Docs & Articles",
+        style_challenges: "Challenges & Quizzes",
+    },
+    es: {
+        step4_title: "¿Cómo aprendes mejor?",
+        step4_subtitle: "Cada persona aprende de forma diferente.",
+        style_video: "Viendo videos",
+        style_handsOn: "Práctica directa",
+        style_reading: "Leyendo documentación y artículos",
+        style_challenges: "Retos y cuestionarios",
+    },
+    fr: {
+        step4_title: "Comment apprenez-vous le mieux ?",
+        step4_subtitle: "Chaque personne apprend différemment.",
+        style_video: "En regardant des vidéos",
+        style_handsOn: "Pratique directe",
+        style_reading: "Lecture de documentation et d'articles",
+        style_challenges: "Défis et quiz",
+    },
+    hi: {
+        step4_title: "आप कैसे सीखना पसंद करते हैं?",
+        step4_subtitle: "हर किसी का तरीका अलग होता है।",
+        style_video: "वीडियो देखकर",
+        style_handsOn: "खुद ट्राई करके",
+        style_reading: "डॉक्स और आर्टिकल्स पढ़कर",
+        style_challenges: "चैलेंजेज़ और क्विज़ेज़ से",
+    },
+    gu: {
+        step4_title: "તમને શીખવાની કઈ રીત ગમે છે?",
+        step4_subtitle: "દરેક વ્યક્તિ અલગ રીતે શીખે છે.",
+        style_video: "વીડિયો જોઈને",
+        style_handsOn: "ખુદ ટ્રાય કરીને",
+        style_reading: "ડૉક્સ અને આર્ટિકલ્સ વાંચીને",
+        style_challenges: "ચેલેન્જીસ અને ક્વિઝીસ કરીને",
+    },
+};

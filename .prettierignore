@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+# Build / cache
+.next
+out
+build
+dist
+*.tsbuildinfo
+
+# Lock files
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Generated / env
+.env*
+!.env.example
+
+# Misc
+coverage
+*.min.js
+*.min.css
