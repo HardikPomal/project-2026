@@ -64,6 +64,8 @@ const STATUS_STYLES: Record<
     },
 };
 
+import { getRoadmapState, saveRoadmapState } from "@/actions/roadmap";
+
 export default function DashboardPage() {
     const { t } = useLanguage();
     const [graphState, setGraphState] = useState<UserGraphState | null>(null);
@@ -72,24 +74,43 @@ export default function DashboardPage() {
         null
     );
     const [toasts, setToasts] = useState<string[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        try {
-            const raw = localStorage.getItem(ROADMAP_STORAGE_KEY);
-            if (raw) {
-                const state: UserGraphState = JSON.parse(raw);
-                setGraphState(state);
+        async function fetchState() {
+            try {
+                const { data, error } = await getRoadmapState();
+                if (data) {
+                    setGraphState(data);
 
-                // Get full node data from blueprints
-                const blueprint =
-                    CORE_BLUEPRINTS.find((b) => b.pathType === state.profile.selectedPath) ||
-                    CORE_BLUEPRINTS[2];
-                const flat = blueprint.phases.flatMap((p) => p.nodes);
-                setAllNodes(flat);
+                    // Get full node data from blueprints
+                    const blueprint =
+                        CORE_BLUEPRINTS.find((b) => b.pathType === data.profile.selectedPath) ||
+                        CORE_BLUEPRINTS[2];
+                    const flat = blueprint.phases.flatMap((p) => p.nodes);
+                    setAllNodes(flat);
+                } else if (error === "No roadmap found") {
+                    // Try to migrate from localStorage if they have it
+                    const raw = localStorage.getItem(ROADMAP_STORAGE_KEY);
+                    if (raw) {
+                        const localState: UserGraphState = JSON.parse(raw);
+                        setGraphState(localState);
+                        saveRoadmapState(localState); // Sync it up
+                        const blueprint =
+                            CORE_BLUEPRINTS.find(
+                                (b) => b.pathType === localState.profile.selectedPath
+                            ) || CORE_BLUEPRINTS[2];
+                        const flat = blueprint.phases.flatMap((p) => p.nodes);
+                        setAllNodes(flat);
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to load roadmap:", err);
+            } finally {
+                setIsLoading(false);
             }
-        } catch {
-            // handle parse error
         }
+        fetchState();
     }, []);
 
     const addToast = (msg: string) => {
@@ -201,13 +222,13 @@ export default function DashboardPage() {
                 >
                     <div className="space-y-1">
                         <p className="text-sm font-semibold text-primary-600 dark:text-dark-primary-600 uppercase tracking-widest">
-                            Mission Control
+                            Active Pathway
                         </p>
                         <h2 className="text-base-950 dark:text-dark-base-950">
-                            {t(blueprint.translationKey)} Path
+                            {t(blueprint.translationKey)}
                         </h2>
                         <p className="text-base-500 dark:text-dark-base-500">
-                            Your adaptive skill tree — click any available node to begin.
+                            Your personalized skill tree — click any available node to begin.
                         </p>
                     </div>
 

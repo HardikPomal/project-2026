@@ -7,15 +7,13 @@ import { StepOneIdentity } from "@/components/onboarding/steps/StepOneIdentity";
 import { StepTwoExperience } from "@/components/onboarding/steps/StepTwoExperience";
 import { StepThreeTime } from "@/components/onboarding/steps/StepThreeTime";
 import { StepFourStyle } from "@/components/onboarding/steps/StepFourStyle";
-import { StepFiveTech } from "@/components/onboarding/steps/StepFiveTech";
 import { StepSixCompletion } from "@/components/onboarding/StepSixCompletion";
 import Button from "@/components/ui/Button";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useAudio } from "@/hooks/useAudio";
 import SolarIcon from "@/components/ui/SolarIcon";
 
-// Step 5 (tech selection) is skipped for complete beginners
-const SKIP_TECH_STEP_FOR = ["none"]; // matches exp_none
+const TOTAL_STEPS = 4;
 
 export default function OnboardingPage() {
     const { t } = useLanguage();
@@ -29,48 +27,29 @@ export default function OnboardingPage() {
     const [experience, setExperience] = useState<string | null>(null);
     const [time, setTime] = useState<string | null>(null);
     const [style, setStyle] = useState<string[]>([]);
-    const [techs, setTechs] = useState<string[]>([]);
 
-    // Step 5 is conditionally skipped for beginners
-    const skipTechStep = SKIP_TECH_STEP_FOR.includes(experience ?? "");
-    const totalSteps = skipTechStep ? 5 : 6;
-
-    // Step 6 hides the progress header and continue button (self-managed)
-    const isStep6Active = currentStep === 6 || (skipTechStep && currentStep === 5);
+    // Step 5 is the completion screen (full-page, no progress header)
+    const isCompletionActive = currentStep === 5;
 
     const handleNext = () => {
-        if (currentStep === 4 && skipTechStep) {
-            // Jump directly to step 6 logic (render as step 5 visually)
-            playSound("success");
-            setTimeout(() => playSound("levelUp"), 500);
-            setXp((prev) => prev + 25);
-            setCurrentStep(6); // Use 6 internally to trigger StepSixCompletion
-            return;
-        }
-
-        if (currentStep < 5) {
+        if (currentStep < 4) {
             playSound("success");
             setXp((prev) => prev + 25);
             setCurrentStep((prev) => prev + 1);
-        } else if (currentStep === 5) {
-            // Step 5 -> Step 6
+        } else if (currentStep === 4) {
+            // Step 4 -> Completion
             playSound("success");
             setTimeout(() => playSound("levelUp"), 500);
             setXp((prev) => prev + 25);
-            setCurrentStep(6);
+            setCurrentStep(5);
         }
     };
 
     const handleBack = () => {
-        if (currentStep > 1) {
+        if (currentStep > 1 && currentStep <= 4) {
             playSound("click");
             setXp((prev) => Math.max(0, prev - 25));
-            // If going back from step 6 and tech was skipped, jump back to step 4
-            if (currentStep === 6 && skipTechStep) {
-                setCurrentStep(4);
-            } else {
-                setCurrentStep((prev) => prev - 1);
-            }
+            setCurrentStep((prev) => prev - 1);
         }
     };
 
@@ -93,10 +72,6 @@ export default function OnboardingPage() {
     const handleSelectStyle = (val: string[]) => {
         playSound("click");
         setStyle(val);
-    };
-
-    const handleSelectTechs = (val: string[]) => {
-        setTechs(val);
     };
 
     const renderContinueButton = (isVisible: boolean) => {
@@ -152,19 +127,6 @@ export default function OnboardingPage() {
                     </div>
                 );
             case 5:
-                // Tech selection (only shown for non-beginners)
-                return (
-                    <div className="w-full">
-                        <StepFiveTech
-                            onSelect={handleSelectTechs}
-                            selectedTechs={techs}
-                            identity={identity}
-                        />
-                        {/* Tech step can proceed with 0 selections or with selections */}
-                        {renderContinueButton(true)}
-                    </div>
-                );
-            case 6:
                 // Full-screen completion — parent handles navigation to /dashboard
                 return (
                     <StepSixCompletion
@@ -179,8 +141,8 @@ export default function OnboardingPage() {
         }
     };
 
-    // Step 6 renders full-page — hide the layout wrapper
-    if (isStep6Active) {
+    // Completion step renders full-page — hide the layout wrapper
+    if (isCompletionActive) {
         return <div className="container">{renderStep()}</div>;
     }
 
@@ -190,7 +152,7 @@ export default function OnboardingPage() {
                 <div className="w-full h-full flex flex-col pt-4 md:pt-8">
                     <ProgressHeader
                         currentStep={currentStep}
-                        totalSteps={totalSteps}
+                        totalSteps={TOTAL_STEPS}
                         onBack={handleBack}
                     />
 

@@ -7,17 +7,36 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import { PLogo } from "@/public/assets/logo/primary/PLogo";
+import { forgotPassword } from "@/actions/auth";
 
 export default function ForgotPasswordPage() {
     const router = useRouter();
     const { t } = useLanguage();
     const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        setError(null);
         setIsLoading(true);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        router.push("/otp");
+
+        try {
+            const formData = new FormData(event.currentTarget);
+            const email = formData.get("email") as string;
+
+            const result = await forgotPassword(formData);
+
+            if (result?.error) {
+                setError(result.error);
+                setIsLoading(false);
+            } else {
+                sessionStorage.setItem("auth_email", email);
+                router.push("/otp?type=reset");
+            }
+        } catch (err) {
+            setError(t("forgotPassword.errorGeneral") || "An error occurred");
+            setIsLoading(false);
+        }
     }
 
     return (
@@ -31,9 +50,15 @@ export default function ForgotPasswordPage() {
             <h2 className="text-base-950 dark:text-dark-base-950 mb-2">
                 {t("forgotPassword.title")}
             </h2>
-            <p className="text-base-500 dark:text-dark-base-500 mb-8">
+            <p className="text-base-500 dark:text-dark-base-500 mb-6">
                 {t("forgotPassword.subtitle")}
             </p>
+
+            {error && (
+                <div className="mb-4 p-3 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm rounded-md">
+                    {error}
+                </div>
+            )}
 
             {/* Form */}
             <form className="flex flex-col gap-5" onSubmit={handleSubmit}>

@@ -7,18 +7,49 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import { PLogo } from "@/public/assets/logo/primary/PLogo";
+import { registerUser } from "@/actions/auth";
 
 export default function RegisterPage() {
     const router = useRouter();
     const { t } = useLanguage();
     const [isLoading, setIsLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+    const [showConfirm, setShowConfirm] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        setError(null);
+
+        const form = event.currentTarget;
+        const password = (form.elements.namedItem("password") as HTMLInputElement).value;
+        const confirmPassword = (form.elements.namedItem("confirmPassword") as HTMLInputElement)
+            .value;
+
+        if (password !== confirmPassword) {
+            setError(t("register.passwordMismatch") || "Passwords do not match");
+            return;
+        }
+
         setIsLoading(true);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        router.push("/otp");
+
+        try {
+            const formData = new FormData(form);
+            const email = formData.get("email") as string;
+
+            const result = await registerUser(formData);
+
+            if (result?.error) {
+                setError(result.error);
+                setIsLoading(false);
+            } else {
+                sessionStorage.setItem("auth_email", email);
+                router.push("/otp?type=register");
+            }
+        } catch (err) {
+            setError(t("register.errorGeneral") || "An error occurred");
+            setIsLoading(false);
+        }
     }
 
     return (
@@ -30,7 +61,13 @@ export default function RegisterPage() {
 
             {/* Heading */}
             <h2 className="text-base-950 dark:text-dark-base-950 mb-2">{t("register.title")}</h2>
-            <p className="text-base-500 dark:text-dark-base-500 mb-8">{t("register.subtitle")}</p>
+            <p className="text-base-500 dark:text-dark-base-500 mb-6">{t("register.subtitle")}</p>
+
+            {error && (
+                <div className="mb-4 p-3 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm rounded-md">
+                    {error}
+                </div>
+            )}
 
             {/* Form */}
             <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
@@ -58,7 +95,7 @@ export default function RegisterPage() {
                     placeholder={t("register.emailPlaceholder")}
                 />
 
-                {/* Password */}
+                {/* Create Password */}
                 <Input
                     id="password"
                     name="password"
@@ -70,6 +107,20 @@ export default function RegisterPage() {
                     onRightIconClick={() => setShowPassword(!showPassword)}
                     label={t("register.passwordLabel")}
                     placeholder={t("register.passwordPlaceholder")}
+                />
+
+                {/* Confirm Password */}
+                <Input
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type={showConfirm ? "text" : "password"}
+                    autoComplete="new-password"
+                    required
+                    icon="solar:lock-password-linear"
+                    rightIcon={showConfirm ? "solar:eye-closed-linear" : "solar:eye-linear"}
+                    onRightIconClick={() => setShowConfirm(!showConfirm)}
+                    label={t("register.confirmPasswordLabel")}
+                    placeholder={t("register.confirmPasswordPlaceholder")}
                 />
 
                 {/* Submit */}

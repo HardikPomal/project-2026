@@ -1,0 +1,62 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  name               String?
+  email              String    @unique
+  passwordHash       String
+  emailVerified      DateTime?
+  role               String    @default("USER")
+  onboardingComplete Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  roadmap            UserRoadmap?
+}
+
+model OtpToken {
+  id        String   @id @default(cuid())
+  email     String
+  code      String
+  type      String   // "REGISTER" or "RESET"
+  expiresAt DateTime
+  used      Boolean  @default(false)
+}
+
+model UserRoadmap {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  selectedPath     String   
+  experienceLevel  String
+  learningStyle    String
+  timeCommitment   String
+  currentState     String   @default("exploration")
+  videoWatchRate   Float    @default(0)
+  averageQuizScore Float    @default(0)
+  consistencyScore Float    @default(0)
+  xp               Int      @default(0)
+  nodes            RoadmapNodeProgress[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model RoadmapNodeProgress {
+  id                  String      @id @default(cuid())
+  roadmapId           String
+  roadmap             UserRoadmap @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  nodeId              String
+  status              String      @default("locked")
+  attempts            Int         @default(0)
+  primaryFormatUsed   String
+  quizScore           Float?
+  completionTimeHours Float?
+  updatedAt           DateTime    @updatedAt
+
+  @@unique([roadmapId, nodeId])
+}

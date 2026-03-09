@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { ResponseAnalysis } from "@/components/onboarding/ResponseAnalysis";
 import { Roadmap } from "@/components/onboarding/Roadmap";
@@ -14,6 +14,7 @@ import {
     WeeklyTime,
     LearningStyle,
 } from "@/types/roadmap";
+import { completeOnboarding } from "@/actions/auth";
 
 const ROADMAP_STORAGE_KEY = "antigravity_roadmap_v1";
 
@@ -47,7 +48,6 @@ interface StepSixCompletionProps {
 }
 
 export function StepSixCompletion({ identity, experience, time, style }: StepSixCompletionProps) {
-    const router = useRouter();
     const [phase, setPhase] = useState<"analyzing" | "roadmap">("analyzing");
     const graphState = useRef<UserGraphState | null>(null);
 
@@ -75,8 +75,16 @@ export function StepSixCompletion({ identity, experience, time, style }: StepSix
         setPhase("roadmap");
     };
 
-    const handleStartJourney = () => {
-        router.push("/dashboard");
+    const handleStartJourney = async () => {
+        try {
+            await completeOnboarding();
+        } catch (error) {
+            console.error("Failed to complete onboarding:", error);
+        } finally {
+            // Hard navigation forces Next.js to re-read the session from the
+            // server, so the middleware sees the updated onboardingComplete flag.
+            window.location.href = "/dashboard";
+        }
     };
 
     return (

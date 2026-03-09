@@ -36,7 +36,7 @@ export const step6Content = {
         step6_gen_roadmap: "Generando tu hoja de ruta",
         step6_roadmap_title: "Tu Hoja de Ruta de Desarrollador",
         step6_roadmap_desc:
-            "Un camino paso a paso personalizado para lograr la maestría en {{track}}, basado en tu tiempo y objetivos.",
+            "Un camino paso a paso personalizado hacia {{track}}, diseñado según tu tiempo disponible y tus objetivos.",
         step6_start_journey: "Comienza Tu Viaje",
     },
     fr: {
@@ -56,7 +56,7 @@ export const step6Content = {
         step6_gen_roadmap: "Génération de votre feuille de route",
         step6_roadmap_title: "Votre Feuille de Route de Développeur",
         step6_roadmap_desc:
-            "Un parcours étape par étape personnalisé pour atteindre la maîtrise en {{track}}, selon votre emploi du temps et vos objectifs.",
+            "Un parcours personnalisé, étape par étape, vers {{track}} — conçu selon votre disponibilité et vos objectifs.",
         step6_start_journey: "Commencez Votre Voyage",
     },
     hi: {
@@ -76,7 +76,7 @@ export const step6Content = {
         step6_gen_roadmap: "आपका रोडमैप तैयार हो रहा है",
         step6_roadmap_title: "आपका डेवलपर रोडमैप",
         step6_roadmap_desc:
-            "{{track}} में महारत हासिल करने के लिए आपके समय और लक्ष्यों के अनुसार एक स्टेप-बाय-स्टेप रास्ता।",
+            "{{track}} बनने के लिए एक पर्सनल रोडमैप — आपके समय और लक्ष्यों के हिसाब से बना।",
         step6_start_journey: "अपनी जर्नी शुरू करें",
     },
     gu: {
@@ -96,7 +96,7 @@ export const step6Content = {
         step6_gen_roadmap: "તમારો રોડમેપ તૈયાર થઈ રહ્યો છે",
         step6_roadmap_title: "તમારો ડેવલપર રોડમેપ",
         step6_roadmap_desc:
-            "{{track}} માં નિપુણતા મેળવવા માટે તમારા સમય અને લક્ષ્યો મુજબ એક સ્ટેપ-બાય-સ્ટેપ રસ્તો.",
+            "{{track}} બનવા માટે એક પર્સનલ રોડમેપ — તમારા સમય અને ધ્યેય પ્રમાણે બનેલો.",
         step6_start_journey: "તમારી જર્ની શરૂ કરો",
     },
 };

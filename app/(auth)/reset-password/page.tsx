@@ -7,6 +7,7 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import { PLogo } from "@/public/assets/logo/primary/PLogo";
+import { resetPassword } from "@/actions/auth";
 
 export default function ResetPasswordPage() {
     const router = useRouter();
@@ -29,8 +30,28 @@ export default function ResetPasswordPage() {
 
         setError("");
         setIsLoading(true);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        router.push("/login");
+
+        try {
+            const email = sessionStorage.getItem("auth_email");
+            if (!email) {
+                setError("Email not found. Please start the process again.");
+                setIsLoading(false);
+                return;
+            }
+
+            const result = await resetPassword({ email, newPassword: newPwd });
+
+            if (result?.error) {
+                setError(result.error);
+                setIsLoading(false);
+            } else {
+                sessionStorage.removeItem("auth_email");
+                router.push("/login");
+            }
+        } catch (err) {
+            setError(t("resetPassword.errorGeneral") || "An error occurred");
+            setIsLoading(false);
+        }
     }
 
     return (

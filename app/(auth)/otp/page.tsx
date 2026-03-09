@@ -1,22 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect, FormEvent, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import OtpInput from "@/components/ui/OtpInput";
 import Button from "@/components/ui/Button";
 import { PLogo } from "@/public/assets/logo/primary/PLogo";
+import { verifyOtp, resendOtp } from "@/actions/auth";
 
 const RESEND_COOLDOWN = 60; // seconds
 
-export default function OtpPage() {
+function OtpForm() {
     const router = useRouter();
+    const searchParams = useSearchParams();
     const { t } = useLanguage();
     const [otp, setOtp] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [countdown, setCountdown] = useState(RESEND_COOLDOWN);
     const [canResend, setCanResend] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     // Countdown timer
     useEffect(() => {
@@ -31,16 +34,63 @@ export default function OtpPage() {
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         if (otp.length < 6) return;
+
+        setError(null);
         setIsLoading(true);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        router.push("/reset-password");
+
+        try {
+            const email = sessionStorage.getItem("auth_email");
+            const type = (searchParams.get("type") as "REGISTER" | "RESET") || "REGISTER";
+
+            if (!email) {
+                setError("Email not found. Please start over.");
+                setIsLoading(false);
+                return;
+            }
+
+            const result = await verifyOtp({ email, code: otp, type });
+
+            if (result?.error) {
+                setError(result.error);
+                setIsLoading(false);
+            } else {
+                if (type === "REGISTER") {
+                    router.push("/onboarding");
+                } else {
+                    router.push("/reset-password");
+                }
+            }
+        } catch (err) {
+            setError("An error occurred verifying your code");
+            setIsLoading(false);
+        }
     }
 
-    function handleResend() {
+    async function handleResend() {
         if (!canResend) return;
-        setCountdown(RESEND_COOLDOWN);
-        setCanResend(false);
-        setOtp("");
+
+        setError(null);
+        try {
+            const email = sessionStorage.getItem("auth_email");
+            const type = (searchParams.get("type") as "REGISTER" | "RESET") || "REGISTER";
+
+            if (!email) {
+                setError("Email not found. Please start over.");
+                return;
+            }
+
+            const result = await resendOtp(email, type);
+
+            if (result?.error) {
+                setError(result.error);
+            } else {
+                setCountdown(RESEND_COOLDOWN);
+                setCanResend(false);
+                setOtp("");
+            }
+        } catch (err) {
+            setError("Failed to resend code");
+        }
     }
 
     return (
@@ -56,6 +106,12 @@ export default function OtpPage() {
 
             {/* Form */}
             <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
+                {error && (
+                    <div className="p-3 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm rounded-md mb-2">
+                        {error}
+                    </div>
+                )}
+
                 {/* OTP hint */}
                 <p className="body-xs-text text-center text-base-400 dark:text-dark-base-400">
                     {t("otp.typeCode")}
@@ -94,5 +150,15 @@ export default function OtpPage() {
                 )}
             </p>
         </>
+    );
+}
+
+export default function OtpPage() {
+    return (
+        <Suspense
+            fallback={<div className="flex h-full items-center justify-center">Loading...</div>}
+        >
+            <OtpForm />
+        </Suspense>
     );
 }

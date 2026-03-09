@@ -7,18 +7,34 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import { PLogo } from "@/public/assets/logo/primary/PLogo";
+import { loginUser } from "@/actions/auth";
 
 export default function LoginPage() {
     const router = useRouter();
     const { t } = useLanguage();
     const [isLoading, setIsLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        setError(null);
         setIsLoading(true);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        router.push("/dashboard");
+
+        try {
+            const formData = new FormData(event.currentTarget);
+            const result = await loginUser(formData);
+
+            if (result?.error) {
+                setError(result.error);
+                setIsLoading(false);
+            } else {
+                router.push("/dashboard");
+            }
+        } catch (err) {
+            setError(t("login.errorGeneral") || "An error occurred");
+            setIsLoading(false);
+        }
     }
 
     return (
@@ -30,7 +46,13 @@ export default function LoginPage() {
 
             {/* Heading */}
             <h2 className="text-base-950 dark:text-dark-base-950 mb-2">{t("login.welcome")}</h2>
-            <p className="text-base-500 dark:text-dark-base-500 mb-8">{t("login.subtitle")}</p>
+            <p className="text-base-500 dark:text-dark-base-500 mb-6">{t("login.subtitle")}</p>
+
+            {error && (
+                <div className="mb-4 p-3 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm rounded-md">
+                    {error}
+                </div>
+            )}
 
             {/* Form */}
             <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
